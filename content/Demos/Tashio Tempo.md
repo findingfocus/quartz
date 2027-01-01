@@ -19,6 +19,31 @@ modified: 2026-07-06
   </iframe>
 </div>
 
+<div class="desktop-controls">
+
+### Controls
+
+| Action | Keyboard | Gamepad |
+| :--- | :--- | :--- |
+| **Move** | `WASD` or `Arrow Keys` | D-Pad / Left Stick |
+| **A (Spell Slot / Interact)** | `Space` or `P` | `A` |
+| **B (Item Slot / Cancel)** | `Shift` or `O` | `B` |
+| **Start (Pause / Inventory)** | `Tab` | `Start` |
+| **Select (Minimap)** | `Ctrl` or `` ` `` | `Back` |
+| **Mute Music** | `M` | — |
+
+</div>
+
+<div class="mobile-controls">
+
+### Mobile Controls
+
+Use the on-screen Game Boy D-Pad and `A` / `B` / `START` / `SELECT` buttons.
+
+</div>
+
+<a href="https://store.steampowered.com/app/4316650/Tashio_Tempo/" class="btn-blue" target="_blank" rel="noopener noreferrer"><span>View on Steam</span></a>
+
 <a href="https://github.com/findingfocus/tashio" class="btn-green" target="_blank" rel="noopener noreferrer"><span>View on Github</span><img class="btn-icon" src="static/github.svg" alt="Github"  style="filter: invert(1)" ></a>
 
 <a href="https://github.com/findingfocus/tashio/archive/refs/heads/main.zip" class="btn-green"><span>Download Source Code</span><img class="btn-icon" src="static/git.png" alt="Source Code"></a>

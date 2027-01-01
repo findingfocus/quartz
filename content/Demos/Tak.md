@@ -7,8 +7,7 @@ modified: 2026-07-04
     display: none !important;
   }
 </style>
-Grab a friend and play on desktop. 
-
+<br>
 <div style="background: #111713; max-width: 720px; overflow: hidden;">
   <iframe 
     src="static/games/tak/index.html" 
@@ -18,6 +17,22 @@ Grab a friend and play on desktop.
     allowfullscreen
     scrolling="no">
   </iframe>
+</div>
+
+<div class="desktop-controls">
+
+### Controls
+
+Grab a friend and play locally. Follow the on-screen directions to play.
+
+</div>
+
+<div class="mobile-controls">
+
+### Mobile Controls
+
+This game only works on desktop. Come back on a computer to play with a friend!
+
 </div>
 
 <a href="https://github.com/findingfocus/tak" class="btn-green" target="_blank" rel="noopener noreferrer"><span>View on Github</span><img class="btn-icon" src="static/github.svg" alt="Github"  style="filter: invert(1)" ></a>
