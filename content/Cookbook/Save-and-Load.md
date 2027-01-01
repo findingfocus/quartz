@@ -68,3 +68,6 @@ end
 ```
 
 Same shape — just a serializer that speaks full Lua tables.
+
+> [!NOTE] Shipping to the web (`love.js`)?
+> `bitser` uses LuaJIT's `ffi`, which doesn't exist in `love.js` (plain Lua 5.1). If you're targeting browsers too, wrap `require("bitser")` in `pcall` and fall back to a pure-Lua JSON library (like [rxi/json.lua](https://github.com/rxi/json.lua)) — or use JSON everywhere from day one.

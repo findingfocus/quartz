@@ -27,6 +27,7 @@ You get three screens and a loop: title → play → win → play again.
 my-game/
   main.lua         -- Love2D callbacks + state machine wiring (78 lines)
   conf.lua         -- game title + window size (9 lines)
+  build.sh         -- one-command web build script (outputs dist/web/)
   class.lua        -- tiny OOP helper, read it once
   StateMachine.lua -- title <-> play <-> win switching
   push.lua         -- resolution scaling for any window size

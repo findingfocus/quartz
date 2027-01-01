@@ -25,6 +25,9 @@ The kind of games I care about making aren't just entertainment, they can teach 
 ## You Can Do It
 **Solo game development is difficult.** Even after years of practice it will still be difficult. ***But you can do it***. I know it's possible because I'm walking that path, and I'm providing resources that could have paved the way for me. Hopefully this can inspire you to get started.
 
+> [!TIP] New here?
+> Begin with **[[Start-Here/index|Start Here]]** to pick your 10–60 minute track — or jump straight into [[Demos/index|Playable Demos]] to play in your browser.
+
 ---
 ## Fast Travel
 - [[Start-Here/index|Start Here]] — Never coded? Pick your path (10–60 min tracks).

@@ -3,7 +3,7 @@ title: Lua Essentials
 description: Just enough Lua to make games — variables, tables, functions, and the loop mindset.
 ---
 
-You don't need all of Lua. You need ~20% of it, used constantly. This page is that 20%. For the full language, the [official Lua docs](https://www.lua.org/manual/5.4/) and [Learn X in Y minutes](https://learnxinyminutes.com/lua/) are excellent — this hub just gives you the game-flavored cut.
+You don't need all of Lua to make games. You only need about 20% of it, used constantly, and this page covers that 20%. For the full language, check the [official Lua 5.1 docs](https://www.lua.org/manual/5.1/) (the version Love2D uses) or [Learn X in Y minutes](https://learnxinyminutes.com/lua/).
 
 ## 1. Variables & printing
 

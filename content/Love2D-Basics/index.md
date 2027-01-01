@@ -97,6 +97,13 @@ function love.draw()
 end
 ```
 
+## When it breaks
+
+| Symptom | Fix |
+| ------- | --- |
+| `Could not open file assets/ship.png` | Paths are case-sensitive and relative to `main.lua` — double-check folder and spelling |
+| Image or audio lags the game | Load assets once in `love.load()`, never inside `love.draw()` or `love.update()` |
+| `escape` doesn't close the window | Add `if key == "escape" then love.event.quit() end` inside `love.keypressed(key)` |
 
 > [!tip] Next step
 > Continue with [[First-Game/index|Your First Game]] — turn this into Pong, start to finish.

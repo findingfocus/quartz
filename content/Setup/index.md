@@ -26,15 +26,15 @@ Verify: run `love --version` in a terminal. You should see `LOVE 11.x`.
 
 ## 3. Clone the barebones project
 
-This is the "instant start" — a runnable folder with distribution scripts included:
+This is the "instant start" — a runnable folder with a web build script included:
 
 ```bash
-git clone https://github.com/findingfocus/bttf.git my-first-game
+git clone https://github.com/findingfocus/love2d-starter.git my-first-game
 cd my-first-game
 love .
 ```
 
-Don't want the full BTTF example yet? Make the smallest possible game instead — create a folder with one file called `main.lua`:
+Don't want the starter template yet? Make the smallest possible game instead — create a folder with one file called `main.lua`:
 
 ```lua
 function love.draw()
@@ -58,7 +58,7 @@ my-game/
   main.lua    -- your game (love.load / love.update / love.draw)
   conf.lua    -- window title, size, version
   assets/     -- images, sounds, fonts
-  build.sh    -- web + desktop packaging scripts
+  build.sh    -- one-command web build script (outputs dist/web/)
 ```
 
 Full annotated version with state machine lives in [[Starter-Template/index\|Starter Template]].

@@ -38,7 +38,7 @@ Learn 3 git commands and you're set: `add, commit, push`. Your template is alrea
 | [class.lua](https://github.com/vrld/hump)         | Tiny OOP, from Matthias Richter's collection                       | Read it once, 98 lines, already in the template                    |
 | [push.lua](https://github.com/Ulydev/push)        | Resolution scaling, from Ulysse Ramage                             | See [[Cookbook/Scaling-with-Push\|Scaling recipe]]              |
 | [knife](https://github.com/airstruck/knife) | Timers, tweens, state machines, events — pick single micro-modules | Graduate here after Pong, each module stands alone |
-| [bitser](https://github.com/gvx/bitser) | Saving nested tables (inventories, unlock maps) | When `string.format` can't hold your save — see [[Cookbook/Save-and-Load\|Save & Load]] |
+| [bitser](https://github.com/gvx/bitser) | Saving nested tables (inventories, unlock maps) | Desktop/LuaJIT only (uses `ffi` — fall back to pure-Lua JSON on `love.js` web builds; see [[Cookbook/Save-and-Load\|Save & Load]]) |
 | [jumper](https://github.com/Yonaba/Jumper)        | Pathfinding                                                        | Grid-based enemies                                                 |
 
 > [!WARNING]
@@ -47,5 +47,5 @@ Learn 3 git commands and you're set: `add, commit, push`. Your template is alrea
 ## Curated link shelf
 
 - [Love2D wiki](https://love2d.org/wiki/Main_Page) — the reference, bookmark it
-- [Lua manual 5.4](https://www.lua.org/manual/5.4/) + [Learn X in Y](https://learnxinyminutes.com/lua/)
+- [Lua 5.1 manual](https://www.lua.org/manual/5.1/) (Love2D's Lua version) + [Learn X in Y](https://learnxinyminutes.com/lua/)
 - [CS50's Intro to Game Development](https://cs50.harvard.edu/games/) — free, uses Lua/Love2D, perfect next course after this hub
