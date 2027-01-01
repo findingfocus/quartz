@@ -1,73 +1,89 @@
 ---
 title: Save and Load
-description: Persist high scores and settings between sessions with 15 lines of Lua.
+description: Persist high scores, settings, and nested save data across Desktop and Web.
 ---
 
-Love2D gives you a safe folder per game.
+Love2D gives each game its own safe save folder automatically (`love.filesystem.getSaveDirectory()`), which works on Desktop and in the browser (via IndexedDB).
+
+## Saving a single value (zero libraries)
+
+For something simple like a high score, plain text is all you need:
 
 ```lua
-local save = { highScore = 0, muted = false }
+local highScore = 0
 
 function loadSave()
-  if love.filesystem.getInfo("save.lua") then
-    local chunk = love.filesystem.load("save.lua")
-    local data = chunk and chunk()
-    if type(data) == "table" then
-      save = data
-    end
+  local raw = love.filesystem.read("highscore.txt")
+  if raw then
+    highScore = tonumber(raw) or 0
   end
 end
 
 function writeSave()
-  local data = string.format(
-    "return { highScore = %d, muted = %s }",
-    save.highScore, tostring(save.muted)
-  )
-  love.filesystem.write("save.lua", data)
+  love.filesystem.write("highscore.txt", tostring(highScore))
 end
 
 function love.load()
   loadSave()
 end
 
--- call writeSave() when score changes or on quit
+-- call writeSave() when the score changes or on quit
 function love.quit()
   writeSave()
 end
 ```
 
-Where it lives: `love.filesystem.getSaveDirectory()` — per-OS appdata folder, works on desktop + web (IndexedDB).
+## Saving full tables (Desktop + Web)
 
-## When it breaks
-
-| Symptom | Fix |
-| ------- | --- |
-| Save lost after reinstall | Expected — save dir is separate from game dir by design |
-| Corrupt save breaks the game | Delete the save file (find it via `getSaveDirectory`) — the game recreates defaults on next launch |
-
-## Outgrowing this (nested tables)
-
-The `string.format` writer only handles flat settings. Once you save inventories, unlock maps, or anything nested, reach for [bitser](https://github.com/gvx/bitser) — one file, no dependencies, and it even understands classes:
+Once you want to save settings, inventories, or nested tables, drop in a single pure-Lua JSON file like [rxi/json.lua](https://github.com/rxi/json.lua). It works identically on Desktop and `love.js` web builds, and the save file stays human-readable for debugging:
 
 ```lua
-local bitser = require("bitser")
+local json = require("lib/json")
+local save = { highScore = 0, muted = false, inventory = {} }
 
 function writeSave()
-  love.filesystem.write("save.dat", bitser.dumps(save))
+  love.filesystem.write("save.json", json.encode(save))
 end
 
 function loadSave()
-  local raw = love.filesystem.read("save.dat")
+  local raw = love.filesystem.read("save.json")
   if raw then
-    local result = bitser.loads(raw)
-    if type(result) == "table" then
-      save = result
+    local data = json.decode(raw)
+    if type(data) == "table" then
+      save = data
     end
   end
 end
 ```
 
-Same shape — just a serializer that speaks full Lua tables.
+## Binary saves with `bitser` (Desktop only)
+
+If you want smaller binary `.bin` files on desktop (and don't want players hand-editing plain text), [bitser](https://github.com/gvx/bitser) serializes full Lua tables directly:
+
+```lua
+local bitser = require("lib/bitser")
+
+function writeSave()
+  love.filesystem.write("save.bin", bitser.dumps(save))
+end
+
+function loadSave()
+  if love.filesystem.getInfo("save.bin") then
+    local data = bitser.loadLoveFile("save.bin")
+    if type(data) == "table" then
+      save = data
+    end
+  end
+end
+```
 
 > [!NOTE] Shipping to the web (`love.js`)?
-> `bitser` uses LuaJIT's `ffi`, which doesn't exist in `love.js` (plain Lua 5.1). If you're targeting browsers too, wrap `require("bitser")` in `pcall` and fall back to a pure-Lua JSON library (like [rxi/json.lua](https://github.com/rxi/json.lua)) — or use JSON everywhere from day one.
+> `bitser` depends on LuaJIT's `ffi`, which isn't available in `love.js` (plain Lua 5.1). If you use `bitser` on desktop, wrap `require("lib/bitser")` in `pcall` and fall back to `json` on web (or just use `save.json` everywhere).
+
+## When it breaks
+
+| Symptom | Fix |
+| ------- | --- |
+| Save lost after reinstall | Expected: the save folder lives outside your game folder by design |
+| Corrupt save breaks the game | Delete the save file (find it via `love.filesystem.getSaveDirectory()`) and the game will recreate defaults |
+| `module 'ffi' not found` on web | You required `bitser` in a `love.js` build; fall back to `json` for web |
