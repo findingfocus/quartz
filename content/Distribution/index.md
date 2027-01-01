@@ -17,6 +17,9 @@ Sharing is simple: zip it right, pair it with the Love2D runtime, upload. In one
 zip -9 -r mygame.love . -x "*.git*" "*.gitignore"
 ```
 
+> [!TIP]
+> The `-x "*.git*" "*.gitignore"` flags are only needed if your project is a git repo — they leave out hidden git files so your build stays small and clean.
+
 ## Where to go
 
 | Target | Page | Effort |
